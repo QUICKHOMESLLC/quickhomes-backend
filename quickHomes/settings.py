@@ -15,7 +15,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+MEDIA_URL = '/media/'
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     'rest_framework',
     "seller_app",
+    "storages"
 ]
 
 MIDDLEWARE = [
@@ -120,3 +121,24 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "quickHomes.storage_backends.SupabaseStorage",
+        
+    },"staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
+AWS_ACCESS_KEY_ID = 'a77d4705c7d2f1d778291db20bec0b2e'
+AWS_SECRET_ACCESS_KEY = '1e7dab75a3e27b8dca0b159f9094dc1e051905b96c74e04652aced76c669c5a6'
+AWS_STORAGE_BUCKET_NAME = 'quickhome-files'
+
+AWS_S3_ENDPOINT_URL = 'https://dhhqrdjykkfiqmzwgkvd.storage.supabase.co/storage/v1/s3'
+AWS_S3_REGION_NAME = 'ap-northeast-2'
+AWS_S3_SIGNATURE_VERSION = 's3v4'
+
+AWS_DEFAULT_ACL = "public-read"
+# AWS_QUERYSTRING_AUTH = False
+AWS_QUERYSTRING_AUTH = True
